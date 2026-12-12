@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Размери в модерния интериор</title>
+<meta name="claude:search" content="Интерактивен справочник с препоръчителни размери за спалня, кухня, трапезария, всекидневна и баня. Всяко помещение е начертано в план и изглед с котировъчни линии; при избор на размер той се осветява и може да се сравни с ваше измерване в сантиметри. Ергономичен наръчник за обзавеждане в топли тонове бежово и орех.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#efe8df,#1a1613);--ink:light-dark(#2a211b,#f1e9df);--mute:light-dark(#6f6157,#b4a698);
+--hd:light-dark(#5b3a26,#2b1b12);--hdink:#f6eee4;
+--card:light-dark(#fbf8f4,#25201c);--line:light-dark(#dccfc1,#3a322b);
+--wl:light-dark(#e4d8cb,#2e2722);--fl:light-dark(#f4eee6,#221d19);--wd:light-dark(#8a5636,#6b4128);
+--fb:light-dark(#cdbba7,#5f5347);--wh:light-dark(#fffdfa,#cfc6ba);--dk:light-dark(#2b2420,#0e0b09);
+--tw:light-dark(#a48f7c,#7a6a5b);--win:light-dark(#bcd3dc,#41606b);--rug:light-dark(#ddd1c3,#2f2924);
+--dim:light-dark(#3b2f27,#d8cdbf);--ac:light-dark(#d2562b,#ff7d4a);--ok:light-dark(#2f7d4f,#6fcf97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--hd);color:var(--hdink);padding-top:clamp(24px,4vw,48px)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+header p{margin:0 0 22px;max-width:62ch;opacity:.85}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav button{flex:none;font:inherit;font-weight:700;font-size:16px;color:var(--hdink);background:transparent;border:0;border-radius:12px 12px 0 0;padding:12px 18px;min-height:44px;cursor:pointer;opacity:.75}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+nav button:focus-visible,.it:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{padding-block:clamp(20px,3vw,40px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.views{display:grid;gap:16px}
+figure{margin:0;background:var(--card);border-radius:18px;padding:14px 14px 8px}
+figcaption{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px 4px}
+svg{display:block;width:100%;height:auto}
+.fl{fill:var(--fl)}.wl{fill:var(--wl)}.wd{fill:var(--wd)}.fb{fill:var(--fb)}.wh{fill:var(--wh)}.dk{fill:var(--dk)}.tw{fill:var(--tw)}.win{fill:var(--win)}.rug{fill:var(--rug)}
+.wall{fill:none;stroke:var(--dk);stroke-width:6}
+.ln{stroke:var(--dk);stroke-width:1;opacity:.35;fill:none}
+.flr{stroke:var(--dk);stroke-width:2}
+.dash{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:5 4}
+.tag{fill:var(--mute);font-weight:600}
+.dim{cursor:pointer}
+.dim .l{stroke:var(--dim);stroke-width:1.4}
+.dim .hit{stroke:transparent}
+.dim rect{fill:var(--card);stroke:var(--dim);stroke-width:1}
+.dim text{fill:var(--dim);font-weight:800;text-anchor:middle}
+.dim.on .l{stroke:var(--ac);stroke-width:2.6}
+.dim.on rect{fill:var(--ac);stroke:var(--ac)}
+.dim.on text{fill:#fff}
+.side h2{font-size:22px;line-height:1.15;margin:0 0 12px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.it{width:100%;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;align-items:baseline;text-align:start;font:inherit;color:inherit;background:var(--card);border:2px solid transparent;border-radius:14px;padding:10px 14px;min-height:44px;cursor:pointer}
+.it b{font-size:18px;font-weight:800;white-space:nowrap}
+.it span{font-size:15px;line-height:1.35}
+.it[aria-pressed=true]{border-color:var(--ac)}
+.it[aria-pressed=true] b{color:var(--ac)}
+.chk{margin-top:18px;background:var(--card);border-radius:18px;padding:16px}
+.chk h3{margin:0 0 4px;font-size:17px}
+.chk p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label{font-weight:700;font-size:15px}
+input{font:inherit;font-size:16px;width:7em;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.sc{position:relative;height:14px;background:var(--line);border-radius:7px;margin:18px 0 6px}
+.sc i{position:absolute;top:0;bottom:0;background:var(--ok);border-radius:7px;opacity:.85}
+.sc em{position:absolute;top:-6px;width:4px;height:26px;margin-left:-2px;background:var(--ac);border-radius:2px;display:none}
+.scl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+#res{font-weight:800;margin-top:10px;min-height:1.5em}
+.good{color:var(--ok)}.bad{color:var(--ac)}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute);font-size:14px}
+footer p{margin:0 0 4px}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="in">
+<h1>Размери в модерния интериор</h1>
+<p>Препоръчителни размери и свободни пространства за всяко помещение. Изберете размер, за да го видите на чертежа, и сравнете със свое измерване.</p>
+<nav id="tabs" role="tablist" aria-label="Помещения"></nav>
+</div>
+</header>
+<main class="band">
+<div class="in grid">
+<div class="views" id="views"></div>
+<div class="side">
+<h2 id="rt"></h2>
+<ul id="list"></ul>
+<div class="chk">
+<h3 id="ct"></h3>
+<p id="cr"></p>
+<div class="row"><label for="mine">Вашият размер</label><input id="mine" type="number" inputmode="decimal" min="0" step="1" placeholder="см"><span>см</span></div>
+<div class="sc" id="sc"><i id="band"></i><em id="mk"></em></div>
+<div class="scl"><span id="s0"></span><span id="s1"></span></div>
+<div id="res" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</main>
+<footer class="band"><div class="in">
+<p>* Препоръчителни ориентировъчни размери. При поръчка проверете с производителя и съобразете с конкретното помещение.</p>
+<p>Стойностите са по инфографиките „Размери в модерния интериор“ на @creativehomes89.</p>
+</div></footer>
+<script>
+{
+const R=[
+{id:'bedroom',n:'Спалня',views:[
+ {t:'План',vb:'-12 -12 404 366',art:`
+<rect class="fl" x="0" y="0" width="380" height="340"/>
+<rect class="win" x="-5" y="60" width="10" height="200"/>
+<text class="tag" font-size="11" transform="translate(18 255) rotate(-90)">прозорец</text>
+<rect class="fb" x="40" y="0" width="220" height="10"/>
+<rect class="wd" x="20" y="12" width="40" height="34" rx="3"/>
+<rect class="wd" x="240" y="12" width="40" height="34" rx="3"/>
+<rect class="fb" x="65" y="10" width="170" height="210" rx="5"/>
+<rect class="wh" x="72" y="16" width="156" height="198" rx="4"/>
+<rect class="fb" x="80" y="20" width="64" height="28" rx="8"/>
+<rect class="fb" x="156" y="20" width="64" height="28" rx="8"/>
+<rect class="tw" x="65" y="120" width="170" height="100" rx="5"/>
+<rect class="wd" x="318" y="0" width="62" height="300"/>
+<path class="ln" d="M318 100h62M318 200h62"/>
+<text class="tag" font-size="11" style="fill:#fff" transform="translate(353 290) rotate(-90)">гардероб</text>
+<rect class="wd" x="120" y="305" width="140" height="35"/>
+<text class="tag" font-size="11" x="190" y="327" text-anchor="middle" style="fill:#fff">скрин</text>
+<rect class="wall" x="0" y="0" width="380" height="340"/>`},
+ {t:'Изглед към леглото',vb:'-14 0 359 165',art:`
+<rect class="wl" x="0" y="0" width="345" height="150"/>
+<rect class="fb" x="40" y="30" width="220" height="120"/>
+<path class="ln" d="M68 30v70M96 30v70M124 30v70M152 30v70M180 30v70M208 30v70M236 30v70"/>
+<rect class="fb" x="65" y="112" width="170" height="38" rx="3"/>
+<rect class="ln" x="65" y="112" width="170" height="38" rx="3"/>
+<rect class="wh" x="68" y="98" width="164" height="16" rx="5"/>
+<rect class="wh" x="80" y="80" width="62" height="20" rx="8"/><rect class="wh" x="158" y="80" width="62" height="20" rx="8"/>
+<rect class="wd" x="262" y="100" width="45" height="12" rx="2"/>
+<line class="flr" x1="0" y1="150" x2="345" y2="150"/>`}],
+ items:[
+ {k:'bw',t:'Ширина на легло за спалня',v:[160,180],w:0,d:[65,180,235,180]},
+ {k:'wall',t:'Разстояние от леглото до стена или прозорец',v:[60,70],w:0,d:[0,150,65,150]},
+ {k:'pass',t:'Свободно пространство за преминаване',v:[70,90],w:0,d:[235,150,318,150]},
+ {k:'foot',t:'Свободно пространство около леглото',v:[70,90],w:0,d:[150,220,150,305]},
+ {k:'ward',t:'Дълбочина на гардероб',v:[60,65],w:0,d:[318,60,380,60]},
+ {k:'bh',t:'Височина на легло с матрак',v:[45,55],w:1,d:[22,100,22,150]},
+ {k:'nh',t:'Височина на нощно шкафче',v:[45,55],w:1,d:[322,100,322,150]}]},
+{id:'kitchen',n:'Кухня',views:[
+ {t:'Изглед и разрез',vb:'0 0 425 285',art:`
+<rect class="wl" x="0" y="0" width="300" height="250"/>
+<rect class="wd" x="40" y="35" width="250" height="70"/>
+<path class="ln" d="M102 35v70M165 35v70M227 35v70M40 70h250"/>
+<rect class="fb" x="40" y="164" width="250" height="82"/>
+<path class="ln" d="M90 164v82M140 164v82M190 164v82M240 164v82M240 192h50M240 220h50"/>
+<rect class="dk" x="40" y="246" width="250" height="4"/>
+<rect class="wh" x="38" y="160" width="254" height="4"/>
+<path d="M92 160v-18h10v4" fill="none" stroke="var(--dk)" stroke-width="2.5"/>
+<rect class="dk" x="190" y="158" width="50" height="2"/>
+<line class="flr" x1="0" y1="250" x2="300" y2="250"/>
+<text class="tag" font-size="11" x="368" y="14" text-anchor="middle">разрез</text>
+<rect class="wl" x="330" y="0" width="70" height="250"/>
+<rect class="wd" x="367" y="35" width="33" height="70"/>
+<rect class="fb" x="340" y="164" width="60" height="82"/>
+<rect class="wh" x="338" y="160" width="62" height="4"/>
+<rect class="dk" x="344" y="246" width="56" height="4"/>
+<line x1="400" y1="0" x2="400" y2="250" stroke="var(--dk)" stroke-width="5"/>
+<line class="flr" x1="330" y1="250" x2="405" y2="250"/>`}],
+ items:[
+ {k:'ch',t:'Височина на кухненски плот',v:[85,95],w:0,d:[22,160,22,250]},
+ {k:'gap',t:'Разстояние между плот и горни шкафове',v:[50,60],w:0,d:[268,105,268,160]},
+ {k:'ud',t:'Дълбочина на горни шкафове',v:[30,35],w:0,d:[367,22,400,22]},
+ {k:'bd',t:'Дълбочина на шкафове с плот',v:[60,60],w:0,d:[338,268,400,268]}]},
+{id:'dining',n:'Трапезария',views:[
+ {t:'Изглед',vb:'0 0 380 262',art:`
+<rect class="wl" x="0" y="0" width="380" height="250"/>
+<rect class="fb" x="0" y="164" width="55" height="82"/><rect class="wh" x="0" y="160" width="57" height="4"/>
+<text class="tag" font-size="11" x="27" y="208" text-anchor="middle">кухня</text>
+<line x1="215" y1="0" x2="215" y2="94" stroke="var(--dk)" stroke-width="1.5"/>
+<ellipse class="dk" cx="215" cy="97" rx="36" ry="4"/>
+<rect class="fb" x="100" y="160" width="9" height="50" rx="3"/><rect class="fb" x="100" y="203" width="46" height="8" rx="3"/>
+<path d="M106 211l-4 39M140 211l4 39" stroke="var(--wd)" stroke-width="3"/>
+<rect class="fb" x="324" y="160" width="9" height="50" rx="3"/><rect class="fb" x="287" y="203" width="46" height="8" rx="3"/>
+<path d="M293 211l-4 39M327 211l4 39" stroke="var(--wd)" stroke-width="3"/>
+<rect class="wh" x="140" y="175" width="150" height="5"/>
+<rect class="dk" x="146" y="180" width="5" height="70"/><rect class="dk" x="279" y="180" width="5" height="70"/>
+<line class="flr" x1="0" y1="250" x2="380" y2="250"/>`}],
+ items:[
+ {k:'th',t:'Височина на трапезна маса',v:[74,76],w:0,d:[215,175,215,250]},
+ {k:'lamp',t:'Разстояние от плота до осветлението над маса',v:[70,90],w:0,d:[255,97,255,175]},
+ {k:'chair',t:'Свободно пространство за издърпване на стол',v:[75,90],w:0,d:[57,140,140,140]}]},
+{id:'living',n:'Всекидневна',views:[
+ {t:'План',vb:'-12 -12 514 474',art:`
+<rect class="fl" x="0" y="0" width="490" height="450"/>
+<rect class="rug" x="230" y="128" width="225" height="130" rx="4"/>
+<rect class="fb" x="215" y="25" width="250" height="95" rx="8"/>
+<rect class="tw" x="215" y="25" width="250" height="24" rx="8"/>
+<rect class="tw" x="215" y="25" width="22" height="95" rx="8"/><rect class="tw" x="443" y="25" width="22" height="95" rx="8"/>
+<path class="ln" d="M340 49v71"/>
+<ellipse class="dk" cx="340" cy="190" rx="55" ry="30"/>
+<rect class="fb" x="0" y="75" width="16" height="40" rx="4"/><rect class="fb" x="0" y="185" width="16" height="40" rx="4"/>
+<rect class="fb" x="114" y="75" width="16" height="40" rx="4"/><rect class="fb" x="114" y="185" width="16" height="40" rx="4"/>
+<rect class="wh" x="20" y="60" width="90" height="180" rx="2"/><rect class="ln" x="20" y="60" width="90" height="180"/>
+<text class="tag" font-size="11" transform="translate(69 150) rotate(-90)" text-anchor="middle">маса</text>
+<rect class="win" x="482" y="0" width="8" height="300"/>
+<text class="tag" font-size="11" transform="translate(477 400) rotate(-90)">перде</text>
+<rect class="wd" x="270" y="428" width="140" height="22"/><rect class="dk" x="290" y="423" width="100" height="5"/>
+<text class="tag" font-size="11" x="340" y="415" text-anchor="middle">телевизор</text>
+<rect class="wall" x="0" y="0" width="490" height="450"/>`},
+ {t:'Изглед към дивана',vb:'0 0 400 140',art:`
+<rect class="wl" x="0" y="0" width="400" height="130"/>
+<rect class="tw" x="20" y="45" width="250" height="42" rx="8"/>
+<rect class="fb" x="20" y="83" width="250" height="47" rx="6"/>
+<path class="ln" d="M103 83v47M186 83v47"/>
+<rect class="dk" x="285" y="90" width="90" height="5" rx="2"/><rect class="dk" x="312" y="95" width="36" height="35"/>
+<line class="flr" x1="0" y1="130" x2="400" y2="130"/>`}],
+ items:[
+ {k:'sw',t:'Оптимална ширина на диван',v:[200,300],w:0,d:[215,90,465,90]},
+ {k:'swall',t:'Разстояние от диван до стена или перде',v:[20,30],w:0,d:[465,140,490,140]},
+ {k:'tsp',t:'Свободно пространство между маса и диван',v:[90,120],w:0,d:[110,290,215,290]},
+ {k:'tv',t:'Оптимално разстояние до телевизор',v:[250,350],w:0,d:[430,120,430,423]},
+ {k:'ct',t:'Височина на холна маса',v:[35,45],w:1,d:[388,90,388,130]}]},
+{id:'bathroom',n:'Баня',views:[
+ {t:'Изглед',vb:'0 0 420 272',art:`
+<rect class="wl" x="0" y="10" width="420" height="250"/>
+<rect class="fl" x="40" y="10" width="95" height="250"/>
+<path class="ln" d="M40 10v250M135 10v250"/>
+<rect class="dk" x="76" y="168" width="22" height="13" rx="2"/>
+<rect class="wh" x="63" y="214" width="49" height="34" rx="12"/><rect class="ln" x="63" y="214" width="49" height="34" rx="12"/>
+<rect class="dk" x="44" y="192" width="12" height="6" rx="2"/>
+<rect class="dash" x="160" y="12" width="90" height="246"/>
+<line x1="205" y1="57" x2="205" y2="200" stroke="var(--dk)" stroke-width="2.5"/>
+<rect class="dk" x="186" y="51" width="40" height="6" rx="2"/><rect class="dk" x="196" y="190" width="18" height="6" rx="2"/>
+<rect x="253" y="60" width="3" height="200" fill="var(--dk)"/>
+<ellipse cx="322" cy="90" rx="30" ry="50" fill="var(--win)" stroke="var(--dk)" stroke-width="2.5"/>
+<rect class="wd" x="280" y="185" width="100" height="40"/>
+<rect class="wh" x="300" y="172" width="45" height="14" rx="6"/><rect class="ln" x="300" y="172" width="45" height="14" rx="6"/>
+<line class="flr" x1="0" y1="260" x2="420" y2="260"/><line class="flr" x1="0" y1="10" x2="420" y2="10"/>`},
+ {t:'План',vb:'-12 -12 444 196',art:`
+<rect class="fl" x="0" y="0" width="420" height="170"/>
+<rect class="wl" x="35" y="0" width="5" height="30"/><rect class="wl" x="135" y="0" width="5" height="30"/>
+<rect class="wh" x="65" y="2" width="45" height="53" rx="16"/><rect class="ln" x="65" y="2" width="45" height="53" rx="16"/>
+<rect class="dash" x="160" y="2" width="90" height="90"/>
+<text class="tag" font-size="11" x="205" y="52" text-anchor="middle">душ</text>
+<rect class="wd" x="280" y="0" width="100" height="55"/><circle class="wh" cx="322" cy="27" r="17"/>
+<path class="wall" d="M0 170V0h420v170"/>`}],
+ items:[
+ {k:'rh',t:'Височина на помещението',v:[240,260],w:0,d:[12,10,12,260],o:[26,0]},
+ {k:'nw',t:'Минимална ширина за комфорт',v:[90,100],w:0,d:[40,130,135,130]},
+ {k:'ph',t:'Височина на поставка за тоалетна хартия',v:[60,70],w:0,d:[50,198,50,260],o:[0,10]},
+ {k:'sw2',t:'Ширина на душ зоната',v:[80,100],w:0,d:[160,30,250,30]},
+ {k:'shh',t:'Височина на душ системата',v:[200,210],w:0,d:[172,57,172,260]},
+ {k:'mh',t:'Височина на огледалото',v:[90,110],w:0,d:[362,40,362,140]},
+ {k:'sink',t:'Височина на мивката с плот',v:[85,90],w:0,d:[398,172,398,260],o:[-26,0]},
+ {k:'wcf',t:'Свободно пространство пред тоалетната',v:[70,90],w:1,d:[87,55,87,140]},
+ {k:'vd',t:'Дълбочина на шкафа с плот',v:[50,60],w:1,d:[396,0,396,55],o:[-6,0]}]}];
+
+const $=s=>document.getElementById(s);
+const fmt=v=>v[0]===v[1]?`${v[0]}`:`${v[0]}–${v[1]}`;
+let room=R[0],sel=null;
+
+function dim(it,fs){
+ const [x1,y1,x2,y2]=it.d,L=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/L,ny=(x2-x1)/L,t=fs*0.45;
+ const mx=(x1+x2)/2+(it.o?.[0]||0),my=(y1+y2)/2+(it.o?.[1]||0),lab=fmt(it.v),w=lab.length*fs*0.6+fs*0.9,h=fs*1.55;
+ const tick=(x,y)=>`M${x-nx*t} ${y-ny*t}L${x+nx*t} ${y+ny*t}`;
+ return `<g class="dim" data-k="${it.k}" tabindex="-1"><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${fs*1.6}"/>`+
+ `<path class="l" d="M${x1} ${y1}L${x2} ${y2}${tick(x1,y1)}${tick(x2,y2)}"/>`+
+ `<rect x="${mx-w/2}" y="${my-h/2}" width="${w}" height="${h}" rx="${h/2}"/><text x="${mx}" y="${my+fs*0.36}" font-size="${fs}">${lab}</text><title>${it.t}</title></g>`;
+}
+
+function render(){
+ $('tabs').innerHTML=R.map(r=>`<button role="tab" id="tab-${r.id}" aria-selected="${r===room}">${r.n}</button>`).join('');
+ $('views').innerHTML=room.views.map((v,i)=>{
+  const W=+v.vb.split(' ')[2],fs=Math.max(11,W/34);
+  return `<figure><figcaption>${v.t}</figcaption><svg viewBox="${v.vb}" role="img" aria-label="${room.n} — ${v.t}">${v.art}${room.items.filter(it=>it.w===i).map(it=>dim(it,fs)).join('')}</svg></figure>`}).join('');
+ $('rt').textContent=room.n+' — препоръчителни размери';
+ $('list').innerHTML=room.items.map(it=>`<li><button class="it" data-k="${it.k}" aria-pressed="false"><b>${fmt(it.v)} см</b><span>${it.t}</span></button></li>`).join('');
+ pick(room.items[0].k);
+}
+
+function pick(k){
+ sel=room.items.find(i=>i.k===k);
+ document.querySelectorAll('.dim').forEach(g=>g.classList.toggle('on',g.dataset.k===k));
+ document.querySelectorAll('.it').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ $('ct').textContent='Проверка: '+sel.t.toLowerCase();
+ $('cr').textContent='Препоръка: '+fmt(sel.v)+' см';
+ check();
+}
+
+function check(){
+ const [lo,hi]=sel.v,span=Math.max(hi-lo,10),a=Math.max(0,lo-span*1.5),b=hi+span*1.5,p=x=>Math.min(100,Math.max(0,(x-a)/(b-a)*100));
+ $('band').style.left=p(lo)+'%';$('band').style.width=Math.max(1.5,p(hi)-p(lo))+'%';
+ $('s0').textContent=Math.round(a)+' см';$('s1').textContent=Math.round(b)+' см';
+ const raw=$('mine').value.trim(),n=parseFloat(raw.replace(',','.')),mk=$('mk'),res=$('res');
+ if(raw===''||isNaN(n)){mk.style.display='none';res.textContent='Въведете размер, за да сравните.';res.className='';return}
+ mk.style.display='block';mk.style.left=p(n)+'%';
+ if(n<lo){res.textContent=`С ${+(lo-n).toFixed(1)} см под препоръката`;res.className='bad'}
+ else if(n>hi){res.textContent=`С ${+(n-hi).toFixed(1)} см над препоръката`;res.className='bad'}
+ else{res.textContent='В препоръчания диапазон';res.className='good'}
+}
+
+function go(id){room=R.find(r=>r.id===id)||R[0];$('mine').value='';render()}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id.slice(4);if(location.hash!=='#'+id)location.hash=id;else go(id)});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=R.indexOf(room),j=(i+(e.key==='ArrowRight'?1:R.length-1))%R.length;location.hash=R[j].id;setTimeout(()=>$('tab-'+R[j].id).focus(),0)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)pick(b.dataset.k)});
+$('views').addEventListener('click',e=>{const g=e.target.closest('.dim');if(g)pick(g.dataset.k)});
+$('mine').addEventListener('input',check);
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
