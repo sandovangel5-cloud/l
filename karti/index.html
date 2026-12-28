@@ -107,7 +107,7 @@ input.d-input[type=number]{font-family:var(--font-mono)}
 .d-status{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px var(--space-5);align-items:center;padding:6px var(--space-4);background:var(--surface);border-top:1px solid var(--line);font-size:var(--size-small);color:var(--mute)}
 .d-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-panel);padding:var(--space-4);display:grid;gap:var(--space-3);align-content:start}
 /* Действия според избраното, готови настройки, скрити настройки */
-.d-ctx{position:absolute;bottom:var(--space-4);left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;max-width:calc(100% - 24px);padding:var(--space-1);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:0 8px 24px #0003}
+.d-ctx{position:absolute;bottom:var(--space-4);left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;width:max-content;max-width:calc(100% - 24px);padding:var(--space-1);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:0 8px 24px #0003}
 .d-ctx>span{padding:0 10px}
 .d-presets{display:grid;gap:6px}
 .d-presets .d-btn{justify-content:space-between}
@@ -132,21 +132,19 @@ input.d-input[type=number]{font-family:var(--font-mono)}
 <header class="d-top"><svg class="d-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><path d="M7 3c0 6 10 6 10 12v6M17 3c0 6-10 6-10 12v6M8 6h8M8 18h8"/></svg><h1>Вадене на карти</h1>
 <button class="d-btn d-btn--icon" id="theme" aria-label="Светла или тъмна тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></header>
 <aside class="d-side">
-<form class="d-group" id="form"><label class="d-label" for="q">Адрес или координати</label><div id="find"><input class="d-input" id="q" placeholder="бул. Витоша 1, София"><button class="d-btn">Намери</button></div></form>
+<form class="d-group" id="form"><label class="d-label" for="q">Адрес, идентификатор или координати</label><div id="find"><input class="d-input" id="q" placeholder="бул. Витоша 1, София"><button class="d-btn">Намери</button></div></form>
 <div class="d-group"><h3>Лист</h3><div class="d-presets" id="presets"></div></div>
 <div class="d-group"><h3>Слоеве</h3>
+<label class="d-check"><input type="checkbox" id="lp" checked>Имоти</label>
 <label class="d-check"><input type="checkbox" id="lb" checked>Сгради</label>
-<label class="d-check"><input type="checkbox" id="lr" checked>Улици</label>
-<label class="d-check"><input type="checkbox" id="lg" checked>Зеленина и вода</label>
-<label class="d-check"><input type="checkbox" id="lw">Кадастър (WMS)</label></div>
+<label class="d-check"><input type="checkbox" id="ln" checked>Номера на имоти</label>
+<label class="d-check"><input type="checkbox" id="lo">Улици и зеленина</label></div>
 <div class="d-group"><details class="d-more"><summary>Още настройки</summary><div>
 <div class="d-row"><label class="d-field"><span>Формат</span><select class="d-input" id="fmt"><option>A4</option><option>A3</option><option>A2</option><option>A1</option></select></label>
 <label class="d-field"><span>Мащаб 1:</span><input class="d-input" type="number" id="scale" min="100" max="5000" step="1"></label></div>
 <label class="d-check"><input type="checkbox" id="port">Вертикален лист</label>
 <label class="d-field"><span>Заглавие на листа</span><input class="d-input" id="title" value="Ситуация"></label>
 <label class="d-check"><input type="checkbox" id="real">DXF в реални координати (BGS2005)</label>
-<label class="d-field"><span>WMS адрес</span><input class="d-input" id="wurl"></label>
-<label class="d-field"><span>WMS слой</span><input class="d-input" id="wlay"></label>
 <p class="d-small d-mute">Търсенето е от Nominatim. Не го ползвай за масови заявки: <a href="https://operations.osmfoundation.org/policies/nominatim/">правила</a>.</p>
 </div></details></div>
 <div class="d-act"><div class="d-seg" id="out" role="group" aria-label="Файл"><button>PDF</button><button>SVG</button><button>DXF</button></div><button class="d-btn d-btn--main" id="go">Извади картата</button></div>
@@ -173,10 +171,10 @@ const inv=(E,N)=>{const x=E-E0,y=r0-(N-N0),r=Math.hypot(x,y),t=(r/(A*G))**(1/n);
 const SZ={A4:[297,210],A3:[420,297],A2:[594,420],A1:[841,594]};
 const PRE=[['Детайл','A4',250],['Ситуация','A3',500],['Квартал','A2',1000]];
 const ROAD={motorway:14,trunk:14,primary:12,secondary:10,tertiary:8,residential:6,unclassified:6,living_street:5,service:3.5,pedestrian:5,footway:1.5,path:1.2,steps:1.5,cycleway:1.5,track:2.5};
-const S={lat:42.69771,lon:23.32187,fmt:'A3',scale:500,port:false,out:'PDF',title:'Ситуация',real:false,wurl:'https://inspire.cadastre.bg/arcgis/services/Cadastral_Parcel/MapServer/WMSServer',wlay:'CP.CadastralParcel'};
+const S={lat:42.69771,lon:23.32187,fmt:'A3',scale:500,port:false,out:'PDF',title:'Ситуация',real:false};
 try{const o=JSON.parse(localStorage.karti||'{}');for(const k in S)if(typeof o[k]==typeof S[k])S[k]=o[k]}catch{}
 if(!SZ[S.fmt])S.fmt='A3';if(!(S.scale>=100&&S.scale<=5000))S.scale=500;
-let C=fwd(S.lat,S.lon),O=C,feats=[],box=null,sel=-1,zoom=1,job=0,timer=0;
+let C=fwd(S.lat,S.lon),O=C,cad=[],osm=[],feats=[],box=null,obox=null,sel=-1,zoom=1,job=0,timer=0,pick='';
 const sheet=()=>{const[a,b]=SZ[S.fmt];return S.port?[b,a]:[a,b]};
 const k=()=>1000/S.scale;
 const say=(t,bad)=>{$('msg').hidden=!t;$('msg').textContent=t||'';$('msg').style.color=bad?'var(--danger)':''};
@@ -186,93 +184,97 @@ const save=()=>{[S.lat,S.lon]=inv(...C);try{localStorage.karti=JSON.stringify(S)
 const area=g=>{let s=0;for(let i=0;i<g.length;i++){const a=g[i],b=g[(i+1)%g.length];s+=a[0]*b[1]-b[0]*a[1]}return s/2};
 const join=ws=>{ws=ws.map(w=>[...w]);const out=[],eq=(a,b)=>a[0]==b[0]&&a[1]==b[1];while(ws.length){let r=ws.pop(),go=true;while(go&&!eq(r[0],r[r.length-1])){go=false;for(let i=0;i<ws.length;i++){const w=ws[i],z=r[r.length-1];if(eq(w[w.length-1],z))w.reverse();if(eq(w[0],z)){r=r.concat(w.slice(1));ws.splice(i,1);go=true;break}}}if(r.length>3&&eq(r[0],r[r.length-1]))out.push(r)}return out};
 function parse(js){const loc=g=>g.filter(Boolean).map(p=>{const[E,N]=fwd(p.lat,p.lon);return[E-O[0],N-O[1]]}),out=[];
-for(const w of js.elements||[]){const t=w.tags||{},type=t.building?'b':t.highway?'r':t.waterway?'s':t.natural=='water'?'w':'g';let rings;
+for(const w of js.elements||[]){const t=w.tags||{},type=t.highway?'r':t.waterway?'s':t.natural=='water'?'w':'g';let rings;
 if(w.type=='way'&&w.geometry)rings=[loc(w.geometry)];
-else if(w.members){const m=q=>join(w.members.filter(x=>x.geometry&&(q=='inner')==(x.role=='inner')).map(x=>loc(x.geometry)));const n=m('inner');n.forEach(q=>q.in=1);rings=[...m('outer'),...n]}
+else if(w.members){const m=q=>join(w.members.filter(x=>x.geometry&&(q=='inner')==(x.role=='inner')).map(x=>loc(x.geometry)));const n=m('inner');rings=[...m('outer'),...n]}
 if(!rings||!rings.length||rings[0].length<2)continue;
 const line=type=='r'||type=='s';if(!line&&rings[0].length<4)continue;
 out.push({type,rings,line,cls:t.highway,name:[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' ')||t.name||'',lv:t['building:levels']})}
-const z={g:0,w:1,s:2,r:3,b:4};return out.sort((a,b)=>z[a.type]-z[b.type])}
+return out}
 const need=m=>{const[w,h]=sheet().map(v=>v*S.scale/2000*m);return[C[0]-w,C[1]-h,C[0]+w,C[1]+h]};
-const inside=()=>{if(!box)return false;const b=need(1);return b[0]>=box[0]&&b[1]>=box[1]&&b[2]<=box[2]&&b[3]<=box[3]};
-async function load(){if(inside())return;const id=++job,b=need(1.5),at=C;
-const c=[[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]].map(p=>inv(...p)),la=c.map(p=>p[0]),lo=c.map(p=>p[1]);
+const inside=x=>{if(!x)return false;const b=need(1);return b[0]>=x[0]&&b[1]>=x[1]&&b[2]<=x[2]&&b[3]<=x[3]};
+const merge=()=>{const z={g:0,w:1,s:2,r:3,p:4,b:5},id=feats[sel]?.id;feats=[...cad,...osm].sort((a,b)=>z[a.type]-z[b.type]);sel=id?feats.findIndex(f=>f.id==id):-1};
+// Кадастър: публичните INSPIRE услуги на АГКК, направо в BGS2005
+async function layer(name,b,type,fields){const out=[];for(let off=0;off<5000;off+=1000){
+const r=await fetch(`https://inspire.cadastre.bg/arcgis/rest/services/${name}/MapServer/0/query?`+new URLSearchParams({f:'json',geometry:b.join(),geometryType:'esriGeometryEnvelope',inSR:7801,outSR:7801,spatialRel:'esriSpatialRelIntersects',outFields:fields,returnGeometry:true,geometryPrecision:3,orderByFields:'objectid',resultOffset:off,resultRecordCount:1000}));
+if(!r.ok)throw r.status;const j=await r.json();if(j.error)throw j.error.code;
+for(const f of j.features||[]){if(!f.geometry?.rings?.length)continue;const a=f.attributes,rings=f.geometry.rings.map(g=>g.map(p=>[p[0]-O[0],p[1]-O[1]]));
+out.push({type,rings,id:type+a.objectid,name:String(a.nationalcadastralref||a.id_localid||''),label:a.label,lv:a.numberoffloorsaboveground,ar:a.areavalue})}
+if(!j.exceededTransferLimit)return out}throw'много'}
+async function load(){const wantO=$('lo').checked&&!inside(obox),wantC=!inside(box);if(!wantO&&!wantC)return;const id=++job,b=need(1.4),errs=[];say('Зареждам картата…');
+if(!cad.length&&!osm.length)O=C;
+await Promise.all([wantC&&Promise.all([layer('Cadastral_Parcel',b,'p','objectid,label,nationalcadastralref,id_localid,areavalue'),layer('Building',b,'b','objectid,id_localid,numberoffloorsaboveground')]).then(x=>{if(id!=job)return;cad=x.flat();box=b;merge();if(pick){sel=feats.findIndex(f=>f.id==pick);pick=''}draw()}).catch(x=>errs.push(x=='много'?'Листът обхваща твърде много имоти. Избери по-едър мащаб.':'Кадастърът не се зареди. Провери връзката и опитай пак.')),
+wantO&&streets(b).then(x=>{if(id!=job)return;osm=x;obox=b;merge();draw()}).catch(()=>errs.push('Улиците не се заредиха. Опитай след минута.'))]);
+if(id!=job)return;say(errs.join(' ')||(cad.length?'':'Тук няма данни в кадастъра.'),errs.length)}
+async function streets(b){const c=[[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]].map(p=>inv(...p)),la=c.map(p=>p[0]),lo=c.map(p=>p[1]);
 const bb=[Math.min(...la),Math.min(...lo),Math.max(...la),Math.max(...lo)].map(v=>v.toFixed(6)).join();
-say('Зареждам картата…');
-const q=`[out:json][timeout:25][bbox:${bb}];(way[building];relation[building][type=multipolygon];way[highway][!area];way[waterway~"river|stream|canal"];way[natural=water];relation[natural=water];way[leisure~"^(park|garden|pitch)$"];relation[leisure=park];way[landuse~"^(grass|forest)$"];);out geom;`;
-try{const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:q})});
-if(!r.ok)throw r.status;const js=await r.json();if(id!=job)return;
-if(js.remark&&/error|timed out/i.test(js.remark))throw 504;
-O=at;feats=parse(js);box=b;sel=-1;say(feats.length?'':'Тук няма данни в OpenStreetMap.');draw()}
-catch(x){if(id!=job)return;say(x==429||x==504?'Сървърът е зает. Опитай след минута.':'Картата не се зареди. Провери интернет връзката.',1)}}
+const q=`[out:json][timeout:25][bbox:${bb}];(way[highway][!area];way[waterway~"river|stream|canal"];way[natural=water];relation[natural=water];way[leisure~"^(park|garden|pitch)$"];relation[leisure=park];way[landuse~"^(grass|forest)$"];);out geom;`;
+const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:q}),signal:AbortSignal.timeout(30000)});
+if(!r.ok)throw r.status;const j=await r.json();if(j.remark&&/error|timed out/i.test(j.remark))throw 504;return parse(j)}
 
 // Чертеж. Единицата е милиметър върху листа, началото е в центъра
 const d=f=>f.rings.map(g=>'M'+g.map(p=>p[0].toFixed(2)+' '+(-p[1]).toFixed(2)).join('L')+(f.line?'':'Z')).join('');
-const vis=f=>f.type=='b'?$('lb').checked:f.type=='r'?$('lr').checked:$('lg').checked;
-function world(live){const mm=1/k();let o='',cas='',top='';feats.forEach((f,i)=>{if(!vis(f))return;const p=d(f);
+const vis=f=>f.type=='b'?$('lb').checked:f.type=='p'?$('lp').checked:$('lo').checked;
+function world(live){const mm=1/k();let o='',cas='',top='',par='',bui='',num_='';feats.forEach((f,i)=>{if(!vis(f))return;const p=d(f);
 if(f.type=='r'){const w=ROAD[f.cls]||4;if(w<2)top+=`<path d="${p}" fill="none" stroke="#8d9693" stroke-width="${.2*mm}" stroke-dasharray="${1.2*mm} ${.8*mm}"/>`;else{cas+=`<path d="${p}" fill="none" stroke="#8d9693" stroke-width="${w+.3*mm}" stroke-linejoin="round" stroke-linecap="round"/>`;top+=`<path d="${p}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`}}
 else if(f.type=='s')o+=`<path d="${p}" fill="none" stroke="#a9cfe0" stroke-width="4"/>`;
-else if(f.type!='b')o+=`<path d="${p}" fill="${f.type=='w'?'#c9e2ec':'#dfeadb'}" fill-rule="evenodd"/>`;
-else top+=`<path ${live?`data-i="${i}"`:''} d="${p}" fill="${live&&i==sel?'#1FD1AA':'#4a5552'}" fill-rule="evenodd" stroke="#13201D" stroke-width="${.18*mm}"/>`});
-return o+cas+top}
+else if(f.type=='w'||f.type=='g')o+=`<path d="${p}" fill="${f.type=='w'?'#c9e2ec':'#dfeadb'}" fill-rule="evenodd"/>`;
+else{const on=live&&i==sel,a=live?`data-i="${i}"`:'';if(f.type=='p'){par+=`<path ${a} d="${p}" fill="#1FD1AA" fill-opacity="${on?.3:0}" fill-rule="evenodd" stroke="${on?'#007A62':'#13201D'}" stroke-width="${(on?.5:.18)*mm}"/>`;if($('ln').checked&&f.label){const c=mid(f);if(c.r>2.2*mm)num_+=`<text x="${c.x}" y="${-c.y}" font-size="${2.5*mm}" font-weight="600" text-anchor="middle" font-family="Inter,Arial,sans-serif" fill="#007A62" stroke="#fff" stroke-width="${.35*mm}" paint-order="stroke" pointer-events="none">${esc(f.label)}</text>`}}
+else bui+=`<path ${a} d="${p}" fill="${on?'#1FD1AA':'#8f9a97'}" fill-rule="evenodd" stroke="#13201D" stroke-width="${.25*mm}"/>`}});
+return o+cas+top+par+bui+num_}
+// Най-вътрешна точка на имота, за да стои номерът вътре
+const inPoly=(x,y,rs)=>{let c=false;for(const g of rs)for(let i=0,j=g.length-1;i<g.length;j=i++)if(g[i][1]>y!=g[j][1]>y&&x<(g[j][0]-g[i][0])*(y-g[i][1])/(g[j][1]-g[i][1])+g[i][0])c=!c;return c};
+const gap=(x,y,rs)=>{let m=1e9;for(const g of rs)for(let i=1;i<g.length;i++){const a=g[i-1],dx=g[i][0]-a[0],dy=g[i][1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy))}return m};
+function mid(f){if(f.c)return f.c;const xs=f.rings[0].map(p=>p[0]),ys=f.rings[0].map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;let b={x:0,y:0,r:0};for(let i=1;i<10;i++)for(let j=1;j<10;j++){const x=x0+w*i/10,y=y0+h*j/10;if(inPoly(x,y,f.rings)){const r=gap(x,y,f.rings);if(r>b.r)b={x,y,r}}}return f.c=b}
 const place=()=>`translate(${(O[0]-C[0])*k()} ${-(O[1]-C[1])*k()}) scale(${k()})`;
-// WMS: EPSG:4258, наместен с афинна трансформация заради завъртането на проекцията
-function wms(){if(!$('lw').checked||!S.wurl||!S.wlay)return'';const b=need(1),c=[[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]].map(p=>inv(...p)),la=c.map(p=>p[0]),lo=c.map(p=>p[1]);
-const s=Math.min(...la),t=Math.max(...la),w=Math.min(...lo),r=Math.max(...lo),W=2000,H=Math.max(1,Math.round(W*(t-s)/((r-w)*Math.cos(s*R))));
-const at=(y,x)=>{const[E,N]=fwd(y,x);return[(E-C[0])*k(),-(N-C[1])*k()]},p=at(t,w),q=at(t,r),v=at(s,w);
-let u;try{u=new URL(S.wurl)}catch{return''}if(!/^https?:$/.test(u.protocol))return'';
-for(const[a,z]of Object.entries({SERVICE:'WMS',VERSION:'1.3.0',REQUEST:'GetMap',LAYERS:S.wlay,STYLES:'',CRS:'EPSG:4258',BBOX:[s,w,t,r].join(),WIDTH:W,HEIGHT:Math.min(H,2000),FORMAT:'image/png',TRANSPARENT:'TRUE'}))u.searchParams.set(a,z);
-return`<image class="wms" href="${esc(u)}" width="1" height="1" preserveAspectRatio="none" transform="matrix(${q[0]-p[0]} ${q[1]-p[1]} ${v[0]-p[0]} ${v[1]-p[1]} ${p[0]} ${p[1]})"/>`}
 function frame(){const[w,h]=sheet(),x=-w/2+10,y=h/2-10,want=w*S.scale/1000/6,b10=10**Math.floor(Math.log10(want)),u=[5,2,1].find(q=>q*b10<=want)*b10,l=u*k();
 const[a,o]=inv(...C),up=fwd(a+.001,o),ang=Math.atan2(up[0]-C[0],up[1]-C[1])/R,T='font-family="Inter,Arial,sans-serif" fill="#13201D"';
 return`<rect x="${-w/2}" y="${h/2-24}" width="${w}" height="24" fill="#fff"/><path d="M${-w/2} ${h/2-24}h${w}" stroke="#13201D" stroke-width=".25"/>
-<text x="${x}" y="${y-3}" ${T} font-size="6" font-weight="600">${esc(S.title)}</text><text x="${x}" y="${y+3}" ${T} font-size="2.8">M 1:${S.scale}, ${S.fmt}. Не е официална скица. © OpenStreetMap contributors</text>
+<text x="${x}" y="${y-3}" ${T} font-size="6" font-weight="600">${esc(S.title)}</text><text x="${x}" y="${y+3}" ${T} font-size="2.8">M 1:${S.scale}, ${S.fmt}. Не е официална скица. Данни: АГКК${$('lo').checked?', © OpenStreetMap contributors':''}</text>
 <g transform="translate(${w/2-24-l} ${y})"><path d="M0-2v2h${l}v-2M${l/2} 0v-2" fill="none" stroke="#13201D" stroke-width=".35"/><text y="-3.500" ${T} font-size="2.8">0</text><text x="${l}" y="-3.500" text-anchor="end" ${T} font-size="2.8">${num(u)} м</text></g>
 <g transform="translate(${w/2-13} ${y-2}) rotate(${ang})"><path d="M0-6L3 4 0 2-3 4z" fill="#13201D"/><text y="-7" text-anchor="middle" ${T} font-size="3" font-weight="600">С</text></g>`}
 function view(){const[w,h]=sheet(),r=$('stage').getBoundingClientRect(),asp=r.width/Math.max(1,r.height);let W=Math.max(w*1.12,h*1.12*asp)/zoom;$('stage').setAttribute('viewBox',`${-W/2} ${-W/asp/2} ${W} ${W/asp}`)}
 function draw(){const[w,h]=sheet();view();
-$('stage').innerHTML=`<rect x="-5000" y="-5000" width="10000" height="10000" fill="#f4f5f2"/><g id="w" transform="${place()}">${world(1)}</g><g id="wm">${wms()}</g><path d="M-5000-5000H5000V5000H-5000zM${-w/2} ${-h/2}v${h}h${w}v${-h}z" fill="var(--bg)" fill-opacity=".72" pointer-events="none"/><g pointer-events="none">${frame()}</g><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
-const im=$('stage').querySelector('.wms');if(im)im.onerror=()=>say('Кадастърът не се зареди. Провери WMS адреса и дали имаш достъп.',1);
+$('stage').innerHTML=`<rect x="-5000" y="-5000" width="10000" height="10000" fill="#f4f5f2"/><g id="w" transform="${place()}">${world(1)}</g><path d="M-5000-5000H5000V5000H-5000zM${-w/2} ${-h/2}v${h}h${w}v${-h}z" fill="var(--bg)" fill-opacity=".72" pointer-events="none"/><g pointer-events="none">${frame()}</g><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
 ui()}
 function ui(){const[w,h]=sheet(),[a,o]=inv(...C);
-$('status').innerHTML=`<span>Обхват <b class="d-num">${num(w*S.scale/1000)} × ${num(h*S.scale/1000)} м</b></span><span>Лист <b class="d-num">${S.fmt}, 1:${S.scale}</b></span><span>Център <b class="d-num">${a.toFixed(5)}, ${o.toFixed(5)}</b></span><span>Данни: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></span>`;
+$('status').innerHTML=`<span>Обхват <b class="d-num">${num(w*S.scale/1000)} × ${num(h*S.scale/1000)} м</b></span><span>Лист <b class="d-num">${S.fmt}, 1:${S.scale}</b></span><span>Център <b class="d-num">${a.toFixed(5)}, ${o.toFixed(5)}</b></span><span>Данни: <a href="https://kais.cadastre.bg">АГКК</a>, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></span>`;
 [...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',PRE[i][1]==S.fmt&&PRE[i][2]==S.scale));
 [...$('out').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==S.out));
-const f=feats[sel];$('ctx').hidden=!f;if(f){const ar=f.rings.reduce((s,g)=>s+Math.abs(area(g))*(g.in?-1:1),0);$('info').textContent=[f.name||'Сграда',`≈ ${num(Math.abs(ar),0)} м²`,f.lv&&f.lv+' ет.'].filter(Boolean).join(' · ')}save()}
+const f=feats[sel];$('ctx').hidden=!f;if(f){const ar=f.rings.reduce((s,g)=>s+area(g),0);$('info').textContent=[(f.type=='p'?'Имот ':'Сграда ')+f.name,`${num(f.ar||Math.abs(ar),0)} м²`,f.lv&&f.lv+' ет.'].filter(Boolean).join(' · ')}save()}
 const change=()=>{draw();clearTimeout(timer);timer=setTimeout(load,600)};
 
 // Файлове
-const svg=w=>{const[a,b]=sheet();return`<svg xmlns="http://www.w3.org/2000/svg" width="${a}mm" height="${b}mm" viewBox="${-a/2} ${-b/2} ${a} ${b}"><defs><clipPath id="cl"><rect x="${-a/2}" y="${-b/2}" width="${a}" height="${b}"/></clipPath></defs><rect x="${-a/2}" y="${-b/2}" width="${a}" height="${b}" fill="#f4f5f2"/><g clip-path="url(#cl)"><g transform="${place()}">${world()}</g>${w?wms():''}</g>${frame()}</svg>`};
-function dxf(){const o=[],p=(c,v)=>o.push(c,v),sh=S.real?O:[O[0]-C[0],O[1]-C[1]],b=need(1),L={b:'BUILDINGS',r:'ROADS',g:'GREEN',w:'WATER',s:'WATER'};
+const svg=()=>{const[a,b]=sheet();return`<svg xmlns="http://www.w3.org/2000/svg" width="${a}mm" height="${b}mm" viewBox="${-a/2} ${-b/2} ${a} ${b}"><defs><clipPath id="cl"><rect x="${-a/2}" y="${-b/2}" width="${a}" height="${b}"/></clipPath></defs><rect x="${-a/2}" y="${-b/2}" width="${a}" height="${b}" fill="#f4f5f2"/><g clip-path="url(#cl)"><g transform="${place()}">${world()}</g></g>${frame()}</svg>`};
+function dxf(){const o=[],p=(c,v)=>o.push(c,v),sh=S.real?O:[O[0]-C[0],O[1]-C[1]],b=need(1),L={p:'PARCELS',b:'BUILDINGS',r:'ROADS',g:'GREEN',w:'WATER',s:'WATER'};
 const pl=(g,l,cl)=>{p(0,'POLYLINE');p(8,l);p(66,1);p(70,cl?1:0);p(10,0);p(20,0);p(30,0);for(const q of cl&&g.length>1?g.slice(0,-1):g){p(0,'VERTEX');p(8,l);p(10,(q[0]+sh[0]).toFixed(3));p(20,(q[1]+sh[1]).toFixed(3));p(30,0)}p(0,'SEQEND');p(8,l)};
-p(0,'SECTION');p(2,'HEADER');p(9,'$ACADVER');p(1,'AC1009');p(0,'ENDSEC');p(0,'SECTION');p(2,'TABLES');p(0,'TABLE');p(2,'LAYER');p(70,5);
-for(const[l,c]of[['BUILDINGS',7],['ROADS',8],['GREEN',3],['WATER',5],['SHEET',1]]){p(0,'LAYER');p(2,l);p(70,0);p(62,c);p(6,'CONTINUOUS')}p(0,'ENDTAB');p(0,'ENDSEC');p(0,'SECTION');p(2,'ENTITIES');
+p(0,'SECTION');p(2,'HEADER');p(9,'$ACADVER');p(1,'AC1009');p(0,'ENDSEC');p(0,'SECTION');p(2,'TABLES');p(0,'TABLE');p(2,'LAYER');p(70,6);
+for(const[l,c]of[['PARCELS',2],['BUILDINGS',7],['ROADS',8],['GREEN',3],['WATER',5],['SHEET',1]]){p(0,'LAYER');p(2,l);p(70,0);p(62,c);p(6,'CONTINUOUS')}p(0,'ENDTAB');p(0,'ENDSEC');p(0,'SECTION');p(2,'ENTITIES');
 for(const f of feats){if(!vis(f))continue;const xs=f.rings.flat().map(q=>q[0]+O[0]),ys=f.rings.flat().map(q=>q[1]+O[1]);if(Math.max(...xs)<b[0]||Math.min(...xs)>b[2]||Math.max(...ys)<b[1]||Math.min(...ys)>b[3])continue;for(const g of f.rings)pl(g,L[f.type],!f.line)}
 const q=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]],[b[0],b[1]]].map(v=>[v[0]-O[0],v[1]-O[1]]);pl(q,'SHEET',1);p(0,'ENDSEC');p(0,'EOF');return o.join('\n')+'\n'}
 function get(txt,ext,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=`karta_${S.fmt}_1-${S.scale}.${ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-async function go(){if(!inside()||!feats.length)return say('Изчакай картата да се зареди.',1);
-if(S.out=='DXF')get(dxf(),'dxf','application/dxf');else if(S.out=='SVG')get(svg(0),'svg','image/svg+xml');
-else{const[a,b]=sheet();$('page').textContent=`@page{size:${a}mm ${b}mm;margin:0}`;$('print').innerHTML=svg(1);const im=$('print').querySelector('image');if(im)await new Promise(r=>{const i=new Image;i.onload=i.onerror=r;i.src=im.getAttribute('href');setTimeout(r,8000)});print();return say('В прозореца за печат избери „Запази като PDF“ и мащаб 100%.')}
-say($('lw').checked?'Готово. Кадастърът влиза само в PDF.':'Готово.')}
+async function go(){if(!inside(box)||!cad.length||$('lo').checked&&!inside(obox))return say('Изчакай картата да се зареди.',1);
+if(S.out=='DXF')get(dxf(),'dxf','application/dxf');else if(S.out=='SVG')get(svg(),'svg','image/svg+xml');
+else{const[a,b]=sheet();$('page').textContent=`@page{size:${a}mm ${b}mm;margin:0}`;$('print').innerHTML=svg();print();return say('В прозореца за печат избери „Запази като PDF“ и мащаб 100%.')}
+say('Готово.')}
 
 // Управление
 $('presets').innerHTML=PRE.map(p=>`<button class="d-btn">${p[0]}<span class="d-num">${p[1]} 1:${p[2]}</span></button>`).join('');
-const fill=()=>{for(const i of['fmt','scale','title','wurl','wlay'])$(i).value=S[i];$('port').checked=S.port;$('real').checked=S.real};fill();
+const fill=()=>{for(const i of['fmt','scale','title'])$(i).value=S[i];$('port').checked=S.port;$('real').checked=S.real};fill();
 $('presets').onclick=x=>{const i=[...$('presets').children].indexOf(x.target.closest('button'));if(i<0)return;[S.title,S.fmt,S.scale]=PRE[i];fill();change()};
 $('out').onclick=x=>{if(x.target!=$('out')){S.out=x.target.textContent;ui()}};
 $('fmt').onchange=x=>{S.fmt=x.target.value;change()};
 $('scale').onchange=x=>{const v=Math.round(+x.target.value);const ok=v>=100&&v<=5000;x.target.setAttribute('aria-invalid',!ok);if(!ok)return say('Мащабът трябва да е между 1:100 и 1:5000.',1);S.scale=v;say('');change()};
 $('port').onchange=x=>{S.port=x.target.checked;change()};$('real').onchange=x=>{S.real=x.target.checked;save()};
 $('title').oninput=x=>{S.title=x.target.value;draw()};
-for(const i of['wurl','wlay'])$(i).onchange=x=>{S[i]=x.target.value.trim();draw()};
-for(const i of['lb','lr','lg','lw'])$(i).onchange=()=>{say('');draw()};
-$('form').onsubmit=async x=>{x.preventDefault();const q=$('q').value.trim(),m=q.match(/^(\d{2}\.\d+)[\s,;]+(\d{2}\.\d+)$/);if(!q)return;let p;
-if(m)p=[+m[1],+m[2]];else{say('Търся…');try{const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({format:'jsonv2',limit:1,countrycodes:'bg','accept-language':'bg',q}));if(!r.ok)throw 0;const j=await r.json();if(!j.length)return say('Няма такъв адрес. Опитай с улица, номер и град.',1);p=[+j[0].lat,+j[0].lon]}catch{return say('Търсенето не работи в момента. Въведи координати.',1)}}
+for(const i of['lp','lb','ln'])$(i).onchange=draw;$('lo').onchange=()=>{draw();load()};
+$('form').onsubmit=async x=>{x.preventDefault();const q=$('q').value.trim(),m=q.match(/^(\d{2}\.\d+)[\s,;]+(\d{2}\.\d+)$/);if(!q)return;let p;pick='';
+if(m)p=[+m[1],+m[2]];else if(/^\d{5}\.\d+\.\d+$/.test(q)){say('Търся…');try{const r=await fetch('https://inspire.cadastre.bg/arcgis/rest/services/Cadastral_Parcel/MapServer/0/query?'+new URLSearchParams({f:'json',where:`nationalcadastralref='${q}'`,outSR:7801,outFields:'objectid',returnGeometry:true}));const j=await r.json();if(!r.ok||j.error)throw 0;if(!j.features.length)return say('Няма имот с такъв идентификатор.',1);const g=j.features[0].geometry.rings[0],xs=g.map(v=>v[0]),ys=g.map(v=>v[1]);p=inv((Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2);pick='p'+j.features[0].attributes.objectid}catch{return say('Кадастърът не отговаря. Опитай пак.',1)}}else{say('Търся…');try{const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({format:'jsonv2',limit:1,countrycodes:'bg','accept-language':'bg',q}));if(!r.ok)throw 0;const j=await r.json();if(!j.length)return say('Няма такъв адрес. Опитай с улица, номер и град.',1);p=[+j[0].lat,+j[0].lon]}catch{return say(location.protocol=='file:'?'Търсенето по адрес не работи от локален файл. Въведи идентификатор или координати.':'Търсенето не работи в момента. Въведи идентификатор или координати.',1)}}
 if(!(p[0]>41&&p[0]<44.500&&p[1]>22&&p[1]<29))return say('Координатите са извън България.',1);
-C=fwd(...p);sel=-1;say('');draw();load()};
+C=fwd(...p);job++;cad=[];osm=[];feats=[];box=obox=null;sel=-1;say('');draw();load()};
 let g=null;const st=$('stage');
 st.onpointerdown=x=>{g={x:x.clientX,y:x.clientY,C,i:x.target.dataset.i,mv:false};st.setPointerCapture(x.pointerId)};
-st.onpointermove=x=>{if(!g)return;const f=st.viewBox.baseVal.width/st.clientWidth/k(),dx=x.clientX-g.x,dy=x.clientY-g.y;if(Math.hypot(dx,dy)>4)g.mv=true;if(g.mv){C=[g.C[0]-dx*f,g.C[1]+dy*f];$('w').setAttribute('transform',place());$('wm').innerHTML=''}};
+st.onpointermove=x=>{if(!g)return;const f=st.viewBox.baseVal.width/st.clientWidth/k(),dx=x.clientX-g.x,dy=x.clientY-g.y;if(Math.hypot(dx,dy)>4)g.mv=true;if(g.mv){C=[g.C[0]-dx*f,g.C[1]+dy*f];$('w').setAttribute('transform',place());}};
 st.onpointerup=()=>{if(!g)return;if(g.mv)change();else{sel=g.i==null||+g.i==sel?-1:+g.i;draw()}g=null};st.onpointercancel=()=>{g=null;draw()};
 const zm=f=>{zoom=Math.min(8,Math.max(.6,zoom*f));view()};$('zi').onclick=()=>zm(1.25);$('zo').onclick=()=>zm(.8);
 st.addEventListener('wheel',x=>{x.preventDefault();zm(x.deltaY<0?1.1:1/1.1)},{passive:false});
