@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DNA UI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+@@CSS@@
+</style>
+<style>/* само за демото */
+.d-top .d-seg{flex:none}#v-kit{grid-column:1/-1;overflow:auto;padding:24px}
+.kit{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sw div{font-size:12px;color:var(--mute)}.sw i{display:block;height:40px;border-radius:6px;border:1px solid var(--line);margin-bottom:4px}
+@media(max-width:720px){#v-kit{grid-row:2/4;padding:16px}.d-app.k{grid-template-rows:auto 1fr auto}.d-top .d-seg{order:3;width:100%}}
+</style></head><body>
+<div class="d-app" id="app">
+<header class="d-top"><svg class="d-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><path d="M7 3c0 6 10 6 10 12v6M17 3c0 6-10 6-10 12v6M8 6h8M8 18h8"/></svg><h1 id="ttl"></h1>
+<div class="d-seg" id="nav" role="group" aria-label="Пример"><button data-v="map">Карти</button><button data-v="mod">3D модел</button><button data-v="kit">Елементи</button></div>
+<button class="d-btn d-btn--icon" id="th" aria-label="Светла или тъмна тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></header>
+
+<aside class="d-side" data-s="map">
+<div class="d-group"><label class="d-field"><span>Имот или адрес</span><input class="d-input" id="q" value="Примерен имот 14"></label></div>
+<div class="d-group"><h3>Лист</h3><div class="d-seg" id="pf" role="group" aria-label="Формат"><button>A4</button><button>A3</button><button>A2</button></div>
+<label class="d-field"><span>Мащаб</span><select class="d-input" id="sc"><option value="250">1:250</option><option value="500" selected>1:500</option><option value="1000">1:1000</option></select></label></div>
+<div class="d-group"><h3>Слоеве</h3><label class="d-check"><input type="checkbox" id="y1" checked>Имоти</label><label class="d-check"><input type="checkbox" id="y2" checked>Сгради</label><label class="d-check"><input type="checkbox" id="y3">Хоризонтали</label></div>
+<div class="d-act"><button class="d-btn d-btn--main">Извади картата</button><button class="d-btn">Копирай координати</button></div></aside>
+<main class="d-work" data-s="map"><svg id="map" viewBox="-220 -160 440 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Примерна карта с рамка на листа"></svg>
+<div class="d-tools"><button class="d-btn d-btn--quiet d-btn--icon" id="zi" aria-label="Приближи"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="d-btn d-btn--quiet d-btn--icon" id="zo" aria-label="Отдалечи"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div></main>
+
+<aside class="d-side" data-s="mod">
+<div class="d-group"><h3>Обем</h3><div class="d-row"><label class="d-field"><span>Ширина, м</span><input class="d-input" type="number" id="mw" value="14" min="4" max="40"></label><label class="d-field"><span>Дълбочина, м</span><input class="d-input" type="number" id="md" value="10" min="4" max="40"></label></div>
+<label class="d-field"><span>Етажи: <b class="d-num" id="fo"></b></span><input class="d-range" type="range" id="mf" min="1" max="8" value="3"></label>
+<label class="d-field"><span>Етажна височина, м</span><input class="d-input" type="number" id="mh" value="3" min="2.4" max="6" step="0.1"></label></div>
+<div class="d-group"><h3>Показване</h3><label class="d-check"><input type="checkbox" id="mg" checked>Прозорци</label></div>
+<div class="d-act"><button class="d-btn d-btn--main">Експортирай модела</button><button class="d-btn" id="rs">Върни началните</button></div></aside>
+<main class="d-work" data-s="mod"><svg id="mod" role="img" aria-label="Модел на сграда"></svg></main>
+
+<main id="v-kit" data-s="kit"><div class="kit">
+<section class="d-panel"><h2>Бутони</h2><div class="fl"><button class="d-btn d-btn--main">Главен</button><button class="d-btn">Обикновен</button><button class="d-btn d-btn--quiet">Тих</button><button class="d-btn d-btn--danger">Изтрий</button><button class="d-btn" disabled>Неактивен</button></div><p class="d-mute">По един главен бутон на екран. Надписът казва какво ще стане.</p></section>
+<section class="d-panel"><h2>Шрифтове</h2><p style="font-size:28px;line-height:1.15;font-weight:600">Заглавие 28</p><p style="font-size:20px;font-weight:600">Раздел 20</p><p style="font-size:16px;font-weight:600">Група 16</p><p>Основен текст 14, Inter</p><p class="d-num">42.69771, 23.32187 · 1:500</p><p class="d-small d-mute">Надпис 12</p></section>
+<section class="d-panel"><h2>Полета</h2><label class="d-field"><span>Име на файл</span><input class="d-input" value="situatsia_A3"></label><label class="d-field"><span>Мащаб</span><input class="d-input" value="1:0" aria-invalid="true"><b class="d-error" style="font-weight:400">Мащабът трябва да е над 1:1.</b></label><label class="d-check"><input type="checkbox" checked>Добави посока север</label></section>
+<section class="d-panel"><h2>Цветове</h2><div class="sw" id="sw"></div></section>
+<section class="d-panel"><h2>Състояние</h2><div class="fl" style="gap:16px"><span class="d-tag d-tag--ok">Готово</span><span class="d-tag d-tag--warn">Провери</span><span class="d-tag d-tag--danger">Грешка</span></div><div class="d-bar"><i style="width:64%"></i></div><p class="d-small d-mute">Обработени 16 от 25 листа</p></section>
+<section class="d-panel"><h2>Таблица</h2><table class="d-table"><thead><tr><th>Лист</th><th>Мащаб</th><th>Състояние</th></tr></thead><tbody><tr><td>Ситуация</td><td class="d-num">1:500</td><td><span class="d-tag d-tag--ok">Готово</span></td></tr><tr><td>Разрез А–А</td><td class="d-num">1:100</td><td><span class="d-tag d-tag--warn">Провери</span></td></tr></tbody></table></section>
+</div></main>
+<footer class="d-status" id="st"></footer></div>
+<script>{
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
+let v='map',pf='A3',z=1;const P={A4:[297,210],A3:[420,297],A2:[594,420]};
+const T={map:'Вадене на карти',mod:'3D модел',kit:'Елементи на DNA UI'};
+const n=(x,d=1)=>x.toLocaleString('bg-BG',{maximumFractionDigits:d});
+// Измислени имоти в метри
+const lots=[];for(let r=0;r<4;r++)for(let c=0;c<9;c++){const x=-330+c*72+(r%2)*14,y=-190+r*82+(r>1?26:0);lots.push([x,y,x+72,y,x+72+(r%2?-6:6),y+82,x+(r%2?-6:6),y+82])}
+function map(){const s=+$('sc').value,[a,b]=P[pf].map(k=>k*s/1000);let o='';
+if($('y3').checked)for(let i=-5;i<9;i++)o+=`<path d="M-420 ${i*45}Q-150 ${i*45-70} 40 ${i*45}T420 ${i*45-30}" fill="none" stroke="var(--line-strong)" stroke-width=".6"/>`;
+[...lots.keys()].sort((a,b)=>(a==13)-(b==13)).forEach(i=>{const p=lots[i],on=i==13;if($('y1').checked||on)o+=`<polygon points="${p}" fill="${on?'var(--accent-soft)':'var(--surface)'}" fill-opacity="${on?1:.75}" stroke="${on?'var(--accent)':'var(--line-strong)'}" stroke-width="${on?1.6:.6}"/>`;
+if($('y2').checked){const w=22+i*7%20,h=18+i*5%16;o+=`<path d="M${p[0]+14} ${p[1]+16}h${w}v${h}h-${w/2.5}v9h-${w-w/2.5}z" fill="${on?'var(--accent)':'var(--mute)'}" fill-opacity="${on?1:.55}"/>`}});
+const f=lots[13],cx=(f[0]+f[4])/2,cy=(f[1]+f[5])/2;
+o+=`<path d="M-900-900H900V900H-900zM${cx-a/2} ${cy-b/2}v${b}h${a}v-${b}z" fill="var(--bg)" fill-opacity=".6"/><rect x="${cx-a/2}" y="${cy-b/2}" width="${a}" height="${b}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+const k=Math.max(a*1.25,300)/z;$('map').setAttribute('viewBox',`${cx-k/2} ${cy-k*.36} ${k} ${k*.72}`);$('map').setAttribute('preserveAspectRatio','xMidYMid meet');$('map').innerHTML=o;
+return `<span>Обхват <b class="d-num">${n(a)} × ${n(b)} м</b></span><span>Лист <b class="d-num">${pf}, 1:${s}</b></span><span>Картата е примерна</span>`}
+function mod(){const c=(i,d)=>{const e=$(i),x=+e.value;const bad=!(x>=+e.min&&x<=+e.max);e.setAttribute('aria-invalid',bad);return bad?d:x};
+const w=c('mw',14),d=c('md',10),f=+$('mf').value,h=c('mh',3),H=f*h;$('fo').textContent=f;
+const p=(x,y,q)=>[(x-y)*.866,(x+y)*.5-q],g=(l,c,e='')=>`<polygon points="${l.map(q=>p(...q).join()).join(' ')}" style="fill:${c}" stroke="var(--ink)" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${e}/>`;
+const m=Math.max(w,d)*.35;let o=g([[-m,-m,0],[w+m,-m,0],[w+m,d+m,0],[-m,d+m,0]],'var(--surface)','stroke-opacity=".25"');
+o+=g([[0,d,0],[w,d,0],[w,d,H],[0,d,H]],'color-mix(in srgb,var(--accent) 38%,var(--surface))')+g([[w,0,0],[w,d,0],[w,d,H],[w,0,H]],'color-mix(in srgb,var(--accent) 65%,var(--surface))')+g([[0,0,H],[w,0,H],[w,d,H],[0,d,H]],'var(--accent-soft)');
+const L=(a,b)=>`<polyline points="${p(...a)} ${p(w,d,a[2])} ${p(...b)}" fill="none" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+for(let i=0;i<f;i++){if(i)o+=L([0,d,i*h],[w,0,i*h]);if($('mg').checked){const y0=i*h+h*.3,y1=i*h+h*.8,N=Math.max(1,Math.floor(w/3)),M=Math.max(1,Math.floor(d/3));
+for(let j=0;j<N;j++){const a=w/N*(j+.25),b=w/N*(j+.75);o+=g([[a,d,y0],[b,d,y0],[b,d,y1],[a,d,y1]],'var(--bg)')}
+for(let j=0;j<M;j++){const a=d/M*(j+.25),b=d/M*(j+.75);o+=g([[w,a,y0],[w,b,y0],[w,b,y1],[w,a,y1]],'var(--bg)')}}}
+const X0=-(d+2*m)*.866-1,X1=(w+2*m)*.866+1,Y0=Math.min(-m,-H)-2,Y1=(w+d)/2+m+2;$('mod').setAttribute('viewBox',`${X0} ${Y0} ${X1-X0} ${Y1-Y0}`);$('mod').innerHTML=o;
+return `<span>РЗП <b class="d-num">${n(w*d*f)} м²</b></span><span>Обем <b class="d-num">${n(w*d*H)} м³</b></span><span>Височина <b class="d-num">${n(H)} м</b></span>`}
+function draw(){all('[data-s]').forEach(e=>e.hidden=e.dataset.s!=v);all('#nav button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.v==v));all('#pf button').forEach(e=>e.setAttribute('aria-pressed',e.textContent==pf));
+$('app').classList.toggle('k',v=='kit');$('ttl').textContent=T[v];$('st').innerHTML=v=='map'?map():v=='mod'?mod():'<span>Едни и същи елементи във всяко приложение</span>'}
+$('sw').innerHTML=[['bg','фон'],['surface','панел'],['line','линия'],['ink','текст'],['accent','акцент'],['ok','готово'],['warn','внимание'],['danger','грешка']].map(([a,b])=>`<div><i style="background:var(--${a})"></i>${b}</div>`).join('');
+$('nav').onclick=e=>{if(e.target.dataset.v){v=e.target.dataset.v;draw()}};$('pf').onclick=e=>{if(P[e.target.textContent]){pf=e.target.textContent;draw()}};
+document.addEventListener('input',draw);$('zi').onclick=()=>{z=Math.min(4,z*1.25);draw()};$('zo').onclick=()=>{z=Math.max(.5,z/1.25);draw()};
+$('rs').onclick=()=>{$('mw').value=14;$('md').value=10;$('mf').value=3;$('mh').value=3;$('mg').checked=true;draw()};
+$('th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+draw()}</script></body></html>
