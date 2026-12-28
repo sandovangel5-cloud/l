@@ -24,6 +24,13 @@ css = ("/* Генериран файл. Променяй tokens.json или src/
 out("dna.css", css)
 out("demo.html", src("demo.html").replace("@@CSS@@", css))
 
+# Приложенията са по един файл: стилът се влага между маркерите
+for app in R.parent.glob("*/index.html"):
+    h = app.read_text("utf-8")
+    n = re.sub(r"/\*DNA\*/.*?/\*END DNA\*/", lambda _: f"/*DNA*/\n{css}/*END DNA*/", h, flags=re.S)
+    if n != h:
+        app.write_text(n, "utf-8")
+
 for name, c in (("Light", L), ("Dark", D)):
     x = [f'<SolidColorBrush x:Key="{pascal(k)}" Color="{h}"/>' for k, h in c.items()]
     x += [f'<FontFamily x:Key="FontUi">{f["ui"]}, {f["uiFallback"]}</FontFamily>',
